@@ -119,6 +119,18 @@
 
 ---
 
+## 🗂️ Tabela: `semestres`
+
+| Coluna      | Tipo | Restrições          |
+|-------------|------|---------------------|
+| id_semestre | int  | PK, AUTO_INCREMENT  |
+| data_inicio | date | NOT NULL            |
+| data_fim    | date | NOT NULL            |
+
+✅ **Primary Key:** `id_semestre`
+
+---
+
 ## 🗂️ Tabela: `reservas_fixas`
 
 | Coluna                     | Tipo   | Restrições                                                         |
