@@ -14,20 +14,42 @@
 
 ---
 
+## 🗂️ Tabela: `dias_semana`
+
+| Coluna | Tipo | Restrições |
+|---|---|---|
+| id     | int         | PK, AUTO_INCREMENT |
+| nome   | varchar(15) | NOT NULL |
+
+---
+
+## 🗂️ Tabela: `turnos`
+
+| Coluna | Tipo | Restrições |
+|---|---|---|
+| id             | int         | PK, AUTO_INCREMENT |
+| nome           | varchar(15) | NOT NULL, UNIQUE   |
+| horario_inicio | time        | NOT NULL    |
+| horario_fim    | time        | NOT NULL    |
+
+---
+
 ## 🗂️ Tabela: `aulas_ativas`
 
-| Coluna         | Tipo | Restrições                      |
-|-----------------|------|--------------------------------|
-| id_aula_ativa   | int  | PK, AUTO_INCREMENT             |
-| id_aula         | int  | NOT NULL, FK → aulas.id_aula   |
-| inicio_ativacao | date | DEFAULT NULL                   |
-| fim_ativacao    | date | DEFAULT NULL                   |
-| semana          | int  | DEFAULT NULL                   |
-| turno           | int  | DEFAULT NULL                   |
-| tipo_aula       | int  | NOT NULL, DEFAULT 0            |
+| Coluna          | Tipo                           | Restrições                        |
+|-----------------|--------------------------------|-----------------------------------|
+| id_aula_ativa   | int                            | PK, AUTO_INCREMENT                |
+| id_aula         | int                            | NOT NULL, FK → aulas.id_aula      |
+| inicio_ativacao | date                           | DEFAULT NULL                      |
+| fim_ativacao    | date                           | DEFAULT NULL                      |
+| id_semana       | int                            | DEFAULT NULL, FK → dias_semana.id |
+| id_turno        | int                            | DEFAULT NULL, FK → turnos.id      |
+| tipo_aula       | enum('AULA','EVENTO','OUTROS') | NOT NULL, DEFAULT 0               |
 
 ✅ **Primary Key:** `id_aula_ativa`  
-✅ **Foreign Key:** `id_aula` → `aulas.id_aula`
+✅ **Foreign Key:** `id_aula` → `aulas.id_aula`  
+✅ **Foreign Key:** `id_semana` → `dias_semana.id`  
+✅ **Foreign Key:** `id_turno` → `turnos.id`
 
 ---
 
@@ -121,11 +143,12 @@
 
 ## 🗂️ Tabela: `semestres`
 
-| Coluna      | Tipo | Restrições          |
-|-------------|------|---------------------|
-| id_semestre | int  | PK, AUTO_INCREMENT  |
-| data_inicio | date | NOT NULL            |
-| data_fim    | date | NOT NULL            |
+| Coluna        | Tipo         | Restrições          |
+|---------------|--------------|---------------------|
+| id_semestre   | int          | PK, AUTO_INCREMENT  |
+| nome_semestre | Varchar(100) | NOT NULL 
+| data_inicio   | date         | NOT NULL            |
+| data_fim      | date         | NOT NULL            |
 
 ✅ **Primary Key:** `id_semestre`
 
