@@ -4,191 +4,320 @@
 
 ## 🗂️ Tabela: `aulas`
 
-| Coluna         | Tipo | Restrições         |
-| -------------- | ---- | ------------------ |
-| id_aula        | int  | PK, AUTO_INCREMENT |
-| horario_inicio | time | NOT NULL           |
-| horario_fim    | time | NOT NULL           |
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_aula | INTEGER | PK, AUTO_INCREMENT | NULL |
+| horario_inicio | TIME | NOT NULL | NULL |
+| horario_fim | TIME | NOT NULL | NULL |
 
-✅ **Primary Key:** `id_aula`
+**Primary Key**:
+* `(id_aula)`
 
----
+**Unique Key**:
+* `(horario_inicio, horario_fim)`
 
-## 🗂️ Tabela: `dias_semana`
-
-| Coluna | Tipo        | Restrições |
-| ------ | ----------- | ---------- |
-| id     | int         | PK         |
-| nome   | varchar(15) | NOT NULL   |
-
-✅ **Unique Constraint:**  
-- `nome`
-
+**Indexes**:
+* `(horario_inicio, horario_fim)`
 
 ---
 
-## 🗂️ Tabela: `turnos`
+## 🗂️ Tabela: `dias_da_semana`
 
-| Coluna         | Tipo        | Restrições         |
-| -------------- | ----------- | ------------------ |
-| id             | int         | PK, AUTO_INCREMENT |
-| nome           | varchar(15) | NOT NULL, UNIQUE   |
-| horario_inicio | time        | NOT NULL           |
-| horario_fim    | time        | NOT NULL           |
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_semana | INTEGER | PK | NULL |
+| nome_semana | VARCHAR(15) | NOT NULL | NULL |
 
----
+**Primary Key**:
+* `(id_semana)`
 
-## 🗂️ Tabela: `aulas_ativas`
+**Unique Key**:
+* `(nome_semana)`
 
-| Coluna          | Tipo                           | Restrições                    |
-| --------------- | ------------------------------ | ----------------------------- |
-| id_aula_ativa   | int                            | PK, AUTO_INCREMENT            |
-| id_aula         | int                            | NOT NULL, FK → aulas.id_aula  |
-| inicio_ativacao | date                           | DEFAULT NULL                  |
-| fim_ativacao    | date                           | DEFAULT NULL                  |
-| id_semana       | int                            | NOT NULL, FK → dias_semana.id |
-| id_turno        | int                            | NOT NULL, FK → turnos.id      |
-| tipo_aula       | enum('AULA','EVENTO','OUTROS') | NOT NULL, DEFAULT 'AULA'      |
-
-✅ **Primary Key:** `id_aula_ativa`  
-✅ **Foreign Key:** `id_aula` → `aulas.id_aula`  
-✅ **Foreign Key:** `id_semana` → `dias_semana.id`  
-✅ **Foreign Key:** `id_turno` → `turnos.id`
+**Indexes**:
+* `(nome_semana)`
 
 ---
 
 ## 🗂️ Tabela: `laboratorios`
 
-| Coluna           | Tipo                                   | Restrições                      |
-| ---------------- | -------------------------------------- | ------------------------------- |
-| id_laboratorio   | int                                    | PK, AUTO_INCREMENT              |
-| nome_laboratorio | varchar(100)                           | NOT NULL                        |
-| disponibilidade  | enum('DISPONIVEL', 'INDISPONIVEL')     | NOT NULL, DEFAULT 'DISPONIVEL'  |
-| tipo             | enum('LABORATORIO', 'SALA', 'EXTERNO') | NOT NULL, DEFAULT 'LABORATORIO' |
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_laboratorio | INTEGER | PK, AUTO_INCREMENT | NULL |
+| nome_laboratorio | VARCHAR(100) | NOT NULL | NULL |
+| disponibilidade | ENUM | NOT NULL | 'DISPONIVEL' |
+| tipo | ENUM | NOT NULL | 'LABORATORIO' |
 
-✅ **Primary Key:** `id_laboratorio`
+**Primary Key**:
+* `(id_laboratorio)`
 
 ---
 
 ## 🗂️ Tabela: `pessoas`
 
-| Coluna       | Tipo         | Restrições         |
-| ------------ | ------------ | ------------------ |
-| id_pessoa    | int          | PK, AUTO_INCREMENT |
-| nome_pessoa  | varchar(100) | NOT NULL           |
-| email_pessoa | varchar(100) | DEFAULT NULL       |
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_pessoa | INTEGER | PK, AUTO_INCREMENT | NULL |
+| nome_pessoa | VARCHAR(100) | NOT NULL | NULL |
+| email_pessoa | VARCHAR(100) | NULL | NULL |
 
-✅ **Primary Key:** `id_pessoa`
-
----
-
-## 🗂️ Tabela: `usuarios`
-
-| Coluna          | Tipo        | Restrições                       |
-| --------------- | ----------- | -------------------------------- |
-| id_usuario      | int         | PK, AUTO_INCREMENT               |
-| id_pessoa       | int         | NOT NULL, FK → pessoas.id_pessoa |
-| tipo_pessoa     | varchar(50) | NOT NULL                         |
-| situacao_pessoa | varchar(50) | NOT NULL                         |
-| grupo_pessoa    | varchar(50) | DEFAULT NULL                     |
-
-✅ **Primary Key:** `id_usuario`  
-✅ **Foreign Key:** `id_pessoa` → `pessoas.id_pessoa`
-
----
-
-## 🗂️ Tabela: `historicos`
-
-| Coluna         | Tipo         | Restrições                         |
-| -------------- | ------------ | ---------------------------------- |
-| id_historico   | int          | PK, AUTO_INCREMENT                 |
-| id_usuario     | int          | NOT NULL, FK → usuarios.id_usuario |
-| id_pessoa      | int          | NOT NULL, FK → pessoas.id_pessoa   |
-| tabela         | varchar(100) | DEFAULT NULL                       |
-| categoria      | varchar(100) | DEFAULT NULL                       |
-| data_hora      | datetime     | NOT NULL                           |
-| message        | text         | NOT NULL                           |
-| chave_primaria | text         | NOT NULL                           |
-| observacao     | text         | DEFAULT NULL                       |
-
-✅ **Primary Key:** `id_historico`  
-✅ **Foreign Keys:**  
-- `id_usuario` → `usuarios.id_usuario`  
-- `id_pessoa` → `pessoas.id_pessoa`
-
-✅ **Indexes:**  
-- `tabela`
-- `data_hora`
-
----
-
-## 🗂️ Tabela: `permissoes`
-
-| Coluna               | Tipo | Restrições                   |
-| -------------------- | ---- | ---------------------------- |
-| id_permissao_usuario | int  | PK, FK → usuarios.id_usuario |
-| permissao            | int  | NOT NULL                     |
-
-✅ **Primary Key:** `id_permissao_usuario`  
-✅ **Foreign Key:** `id_permissao_usuario` → `usuarios.id_usuario`
-
----
-
-## 🗂️ Tabela: `usuarios_especiais`
-
-| Coluna                | Tipo         | Restrições         |
-| --------------------- | ------------ | ------------------ |
-| id_usuario_especial   | int          | PK, AUTO_INCREMENT |
-| nome_usuario_especial | varchar(100) | NOT NULL           |
-
-✅ **Primary Key:** `id_usuario_especial`
+**Primary Key**:
+* `(id_pessoa)`
 
 ---
 
 ## 🗂️ Tabela: `semestres`
 
-| Coluna        | Tipo         | Restrições         |
-| ------------- | ------------ | ------------------ |
-| id_semestre   | int          | PK, AUTO_INCREMENT |
-| nome_semestre | Varchar(100) | NOT NULL           |
-| data_inicio   | date         | NOT NULL           |
-| data_fim      | date         | NOT NULL           |
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_semestre | INTEGER | PK, AUTO_INCREMENT | NULL |
+| nome_semestre | VARCHAR(100) | NOT NULL | NULL |
+| data_inicio | DATE | NOT NULL | NULL |
+| data_fim | DATE | NOT NULL | NULL |
 
-✅ **Primary Key:** `id_semestre`
+**Primary Key**:
+* `(id_semestre)`
+
+**Unique Key**:
+* `(data_inicio, data_fim)`
+
+**Indexes**:
+* `(data_inicio, data_fim)`
+
+---
+
+## 🗂️ Tabela: `turnos`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_turno | INTEGER | PK, AUTO_INCREMENT | NULL |
+| nome_turno | VARCHAR(15) | NOT NULL | NULL |
+| horario_inicio | TIME | NOT NULL | NULL |
+| horario_fim | TIME | NOT NULL | NULL |
+
+**Primary Key**:
+* `(id_turno)`
+
+**Unique Key**:
+* `(nome_turno)`
+* `(horario_inicio, horario_fim)`
+
+**Indexes**:
+* `(nome_turno)`
+* `(horario_inicio, horario_fim)`
+
+---
+
+## 🗂️ Tabela: `usuarios_especiais`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_usuario_especial | INTEGER | PK, AUTO_INCREMENT | NULL |
+| nome_usuario_especial | VARCHAR(100) | NOT NULL | NULL |
+
+**Primary Key**:
+* `(id_usuario_especial)`
+
+---
+
+## 🗂️ Tabela: `aulas_ativas`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_aula_ativa | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_aula | INTEGER | NOT NULL | NULL |
+| inicio_ativacao | DATE | NULL | NULL |
+| fim_ativacao | DATE | NULL | NULL |
+| id_semana | INTEGER | NOT NULL | NULL |
+| tipo_aula | ENUM | NOT NULL | 'AULA' |
+
+**Primary Key**:
+* `(id_aula_ativa)`
+
+**Foreign Key**:
+* `(id_aula)` → `aulas.(id_aula)`
+* `(id_semana)` → `dias_da_semana.(id_semana)`
+
+**Indexes**:
+* `(id_aula)`
+* `(id_semana)`
+
+**Check Constraint**:
+* `chk_aula_ativa_inicio_menor_fim`:
+  * (`inicio_ativacao` is null) or (`fim_ativacao` is null) or (`inicio_ativacao` <= `fim_ativacao`)
+
+---
+
+## 🗂️ Tabela: `usuarios`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_usuario | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_pessoa | INTEGER | NOT NULL | NULL |
+| tipo_pessoa | VARCHAR(50) | NOT NULL | NULL |
+| situacao_pessoa | VARCHAR(50) | NOT NULL | NULL |
+| grupo_pessoa | VARCHAR(50) | NULL | NULL |
+
+**Primary Key**:
+* `(id_usuario)`
+
+**Foreign Key**:
+* `(id_pessoa)` → `pessoas.(id_pessoa)`
+
+**Indexes**:
+* `(id_pessoa)`
+
+---
+
+## 🗂️ Tabela: `historicos`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_historico | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_usuario | INTEGER | NULL | NULL |
+| tabela | VARCHAR(100) | NULL | NULL |
+| categoria | VARCHAR(100) | NULL | NULL |
+| data_hora | DATETIME | NOT NULL | NULL |
+| message | TEXT | NOT NULL | NULL |
+| chave_primaria | TEXT | NOT NULL | NULL |
+| observacao | TEXT | NULL | NULL |
+| origem | ENUM | NOT NULL | 'SISTEMA' |
+
+**Primary Key**:
+* `(id_historico)`
+
+**Foreign Key**:
+* `(id_usuario)` → `usuarios.(id_usuario)`
+
+**Indexes**:
+* `(id_usuario)`
+* `(data_hora)`
+* `(tabela)`
+
+---
+
+## 🗂️ Tabela: `permissoes`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_permissao_usuario | INTEGER | PK | NULL |
+| permissao | INTEGER | NOT NULL | NULL |
+
+**Primary Key**:
+* `(id_permissao_usuario)`
+
+**Foreign Key**:
+* `(id_permissao_usuario)` → `usuarios.(id_usuario)`
 
 ---
 
 ## 🗂️ Tabela: `reservas_fixas`
 
-| Coluna                  | Tipo | Restrições                                                |
-| ----------------------- | ---- | --------------------------------------------------------- |
-| id_reserva_fixa         | int  | PK, AUTO_INCREMENT                                        |
-| id_responsavel          | int  | FK → pessoas.id_pessoa, DEFAULT NULL                      |
-| id_responsavel_especial | int  | FK → usuarios_especiais.id_usuario_especial, DEFAULT NULL |
-| tipo_responsavel        | int  | NOT NULL                                                  |
-| id_reserva_laboratorio  | int  | NOT NULL, FK → laboratorios.id_laboratorio                |
-| id_reserva_aula         | int  | NOT NULL, FK → aulas_ativas.id_aula_ativa                 |
-| id_reserva_semestre     | int  | NOT NULL, FK → semestres.id_semestre                      |
-| status_reserva          | int  | NOT NULL, DEFAULT 0                                       |
-| tipo                    | int  | NOT NULL, DEFAULT 0                                       |
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_reserva_fixa | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_responsavel | INTEGER | NULL | NULL |
+| id_responsavel_especial | INTEGER | NULL | NULL |
+| tipo_responsavel | INTEGER | NOT NULL | NULL |
+| id_reserva_laboratorio | INTEGER | NOT NULL | NULL |
+| id_reserva_aula | INTEGER | NOT NULL | NULL |
+| id_reserva_semestre | INTEGER | NOT NULL | NULL |
+| tipo_reserva | ENUM | NOT NULL | 'GRADUACAO' |
 
-✅ **Primary Key:** `id_reserva_fixa`
+**Primary Key**:
+* `(id_reserva_fixa)`
 
-✅ **Unique Constraint:**  
-- `(id_reserva_laboratorio, id_reserva_aula, id_reserva_semestre)`
+**Unique Key**:
+* `(id_reserva_laboratorio, id_reserva_aula, id_reserva_semestre)`
 
-✅ **Foreign Keys:**  
-- `id_responsavel` → `pessoas.id_pessoa`  
-- `id_responsavel_especial` → `usuarios_especiais.id_usuario_especial`  
-- `id_reserva_laboratorio` → `laboratorios.id_laboratorio`  
-- `id_reserva_aula` → `aulas_ativas.id_aula_ativa`  
-- `id_reserva_semestre` → `semestres.id_semestre`
+**Foreign Key**:
+* `(id_responsavel)` → `pessoas.(id_pessoa)`
+* `(id_responsavel_especial)` → `usuarios_especiais.(id_usuario_especial)`
+* `(id_reserva_laboratorio)` → `laboratorios.(id_laboratorio)`
+* `(id_reserva_aula)` → `aulas_ativas.(id_aula_ativa)`
+* `(id_reserva_semestre)` → `semestres.(id_semestre)`
 
-✅ **Check Constraint:**  
-- `check_tipo_responsavel`:  
-  - tipo_responsavel = 0 → id_responsavel NOT NULL AND id_responsavel_especial IS NULL  
-  - tipo_responsavel = 1 → id_responsavel IS NULL AND id_responsavel_especial NOT NULL  
-  - tipo_responsavel = 2 → ambos NOT NULL
+**Indexes**:
+* `(id_reserva_aula)`
+* `(id_reserva_semestre)`
+* `(id_responsavel)`
+* `(id_responsavel_especial)`
+* `(id_reserva_laboratorio, id_reserva_aula, id_reserva_semestre)`
+
+**Check Constraint**:
+* `check_tipo_responsavel_fixa`:
+  * (`tipo_responsavel` = 0) and (`id_responsavel` is not null) and (`id_responsavel_especial` is null)
+  * (`tipo_responsavel` = 1) and (`id_responsavel` is null) and (`id_responsavel_especial` is not null)
+  * (`tipo_responsavel` = 2) and (`id_responsavel` is not null) and (`id_responsavel_especial` is not null)))
+* `check_tipo_responsavel_value_fixa`:
+  * `tipo_responsavel` in (0,1,2)
+
+---
+
+## 🗂️ Tabela: `reservas_temporarias`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_reserva_temporaria | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_responsavel | INTEGER | NULL | NULL |
+| id_responsavel_especial | INTEGER | NULL | NULL |
+| tipo_responsavel | INTEGER | NOT NULL | NULL |
+| id_reserva_laboratorio | INTEGER | NOT NULL | NULL |
+| id_reserva_aula | INTEGER | NOT NULL | NULL |
+| inicio_reserva | DATE | NOT NULL | NULL |
+| fim_reserva | DATE | NOT NULL | NULL |
+| tipo_reserva | ENUM | NOT NULL | 'GRADUACAO' |
+
+**Primary Key**:
+* `(id_reserva_temporaria)`
+
+**Foreign Key**:
+* `(id_responsavel)` → `pessoas.(id_pessoa)`
+* `(id_responsavel_especial)` → `usuarios_especiais.(id_usuario_especial)`
+* `(id_reserva_laboratorio)` → `laboratorios.(id_laboratorio)`
+* `(id_reserva_aula)` → `aulas_ativas.(id_aula_ativa)`
+
+**Indexes**:
+* `(id_reserva_aula)`
+* `(id_reserva_laboratorio)`
+* `(id_responsavel)`
+* `(id_responsavel_especial)`
+
+**Check Constraint**:
+* `check_tipo_responsavel_temporaria`:
+  * (`tipo_responsavel` = 0) and (`id_responsavel` is not null) and (`id_responsavel_especial` is null)
+  * (`tipo_responsavel` = 1) and (`id_responsavel` is null) and (`id_responsavel_especial` is not null)
+  * (`tipo_responsavel` = 2) and (`id_responsavel` is not null) and (`id_responsavel_especial` is not null)
+* `check_tipo_responsavel_value_temporaria`:
+  * `tipo_responsavel` in (0,1,2)
+* `chk_reserva_inicio_menor_fim`:
+  * `inicio_reserva` <= `fim_reserva`
+
+---
+
+## 🗂️ Tabela: `situacoes_das_reservas`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_situacao | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_situacao_laboratorio | INTEGER | NOT NULL | NULL |
+| id_situacao_aula | INTEGER | NOT NULL | NULL |
+| situacao_dia | DATE | NOT NULL | NULL |
+| situacao_chave | ENUM | NOT NULL | 'NAO_PEGOU_A_CHAVE' |
+
+**Primary Key**:
+* `(id_situacao)`
+
+**Unique Key**:
+* `(id_situacao_laboratorio, id_situacao_aula, situacao_dia)`
+
+**Foreign Key**:
+* `(id_situacao_laboratorio)` → `laboratorios.(id_laboratorio)`
+* `(id_situacao_aula)` → `aulas_ativas.(id_aula_ativa)`
+
+**Indexes**:
+* `(id_situacao_aula)`
+* `(id_situacao_laboratorio, id_situacao_aula, situacao_dia)`
 
 ---
 
