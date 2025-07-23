@@ -51,6 +51,9 @@
 **Primary Key**:
 * `(id_laboratorio)`
 
+**Unique Key**:
+* `(nome_laboratorio)`
+
 ---
 
 ## 🗂️ Tabela: `pessoas`
@@ -80,6 +83,7 @@
 
 **Unique Key**:
 * `(data_inicio, data_fim)`
+* `(nome_semestre)`
 
 **Indexes**:
 * `(data_inicio, data_fim)`
@@ -118,6 +122,9 @@
 **Primary Key**:
 * `(id_usuario_especial)`
 
+**Unique Key**:
+* `(nome_usuario_especial)`
+
 ---
 
 ## 🗂️ Tabela: `aulas_ativas`
@@ -137,6 +144,9 @@
 **Foreign Key**:
 * `(id_aula)` → `aulas.(id_aula)`
 * `(id_semana)` → `dias_da_semana.(id_semana)`
+
+**Unique Key**:
+* `(id_aula, id_semana, tipo_aula)`
 
 **Indexes**:
 * `(id_aula)`
