@@ -103,6 +103,7 @@
 | --- | --- | --- | --- |
 | id_laboratorio | INTEGER | PK, AUTO_INCREMENT | NULL |
 | nome_laboratorio | VARCHAR(100) | NOT NULL | NULL |
+| descrição | TEXT | NULL | NULL |
 | disponibilidade | ENUM | NOT NULL | 'DISPONIVEL' |
 | tipo | ENUM | NOT NULL | 'LABORATORIO' |
 
@@ -138,6 +139,7 @@
 | --- | --- | --- | --- |
 | id_pessoa | INTEGER | PK, AUTO_INCREMENT | NULL |
 | nome_pessoa | VARCHAR(100) | NOT NULL | NULL |
+| alias | VARCHAR(100) | NULL | NULL |
 | email_pessoa | VARCHAR(100) | NULL | NULL |
 
 **Primary Key**:
@@ -158,6 +160,7 @@
 | id_reserva_semestre | INTEGER | NOT NULL | NULL |
 | tipo_reserva | ENUM | NOT NULL | 'GRADUACAO' |
 | observacoes | TEXT | NULL | NULL |
+| descricao | VARCHAR(100) | NULL | NULL |
 
 **Primary Key**:
 * `(id_reserva_fixa)`
@@ -181,7 +184,9 @@
 
 **Check Constraint**:
 * `check_tipo_responsavel_fixa`:
-  * ((`tipo_responsavel` = 0) and (`id_responsavel` is not null) and (`id_responsavel_especial` is null)) or ((`tipo_responsavel` = 1) and (`id_responsavel` is null) and (`id_responsavel_especial` is not null)) or ((`tipo_responsavel` = 2) and (`id_responsavel` is not null) and (`id_responsavel_especial` is not null))
+  * (`tipo_responsavel` = 0) and (`id_responsavel` is not null) and (`id_responsavel_especial` is null)
+  * (`tipo_responsavel` = 1) and (`id_responsavel` is null) and (`id_responsavel_especial` is not null)
+  * (`tipo_responsavel` = 2) and (`id_responsavel` is not null) and (`id_responsavel_especial` is not null)
 * `check_tipo_responsavel_value_fixa`:
   * `tipo_responsavel` in (0,1,2)
 
@@ -201,6 +206,7 @@
 | fim_reserva | DATE | NOT NULL | NULL |
 | tipo_reserva | ENUM | NOT NULL | 'GRADUACAO' |
 | observacoes | TEXT | NULL | NULL |
+| descricao | VARCHAR(100) | NULL | NULL |
 
 **Primary Key**:
 * `(id_reserva_temporaria)`
@@ -219,7 +225,9 @@
 
 **Check Constraint**:
 * `check_tipo_responsavel_temporaria`:
-  * ((`tipo_responsavel` = 0) and (`id_responsavel` is not null) and (`id_responsavel_especial` is null)) or ((`tipo_responsavel` = 1) and (`id_responsavel` is null) and (`id_responsavel_especial` is not null)) or ((`tipo_responsavel` = 2) and (`id_responsavel` is not null) and (`id_responsavel_especial` is not null))
+  * (`tipo_responsavel` = 0) and (`id_responsavel` is not null) and (`id_responsavel_especial` is null)
+  * (`tipo_responsavel` = 1) and (`id_responsavel` is null) and (`id_responsavel_especial` is not null)
+  * (`tipo_responsavel` = 2) and (`id_responsavel` is not null) and (`id_responsavel_especial` is not null)
 * `check_tipo_responsavel_value_temporaria`:
   * `tipo_responsavel` in (0,1,2)
 * `chk_reserva_inicio_menor_fim`:
@@ -237,6 +245,7 @@
 | data_fim | DATE | NOT NULL | NULL |
 | data_inicio_reserva | DATE | NOT NULL | NULL |
 | data_fim_reserva | DATE | NOT NULL | NULL |
+| dias_de_prioridade | INTEGER | NOT NULL | NULL |
 
 **Primary Key**:
 * `(id_semestre)`
@@ -342,6 +351,3 @@
 * ✅ Engine: InnoDB
 * ✅ Charset: utf8mb4
 * ✅ Collation: utf8mb4_0900_ai_ci (or utf8mb4_general_ci for mysql 5.7)
-
-
-    
