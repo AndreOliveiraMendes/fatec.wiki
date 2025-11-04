@@ -35,16 +35,13 @@
 **Primary Key**:
 * `(id_aula_ativa)`
 
-**Unique Key**:
-* `(id_aula, id_semana, tipo_aula)`
-
 **Foreign Key**:
 * `id_aula` → `aulas.id_aula`
 * `id_semana` → `dias_da_semana.id_semana`
 
 **Indexes:**:
+* `(id_aula)`
 * `(id_semana)`
-* `(id_aula, id_semana, tipo_aula)`
 
 **Check Constraint**:
 * `chk_aula_ativa_inicio_menor_fim`:
@@ -67,6 +64,32 @@
 
 **Indexes:**:
 * `(nome_semana)`
+
+---
+
+## 🗂️ Tabela: `exibicao_reservas`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_exibicao | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_exibicao_local | INTEGER | NOT NULL | NULL |
+| id_exibicao_aula | INTEGER | NOT NULL | NULL |
+| exibicao_dia | DATE | NOT NULL | NULL |
+| tipo_reserva | ENUM | NOT NULL | 'TEMPORARIA' |
+
+**Primary Key**:
+* `(id_exibicao)`
+
+**Unique Key**:
+* `(id_exibicao_local, id_exibicao_aula, exibicao_dia)`
+
+**Foreign Key**:
+* `id_exibicao_local` → `locais.id_local`
+* `id_exibicao_aula` → `aulas_ativas.id_aula_ativa`
+
+**Indexes:**:
+* `(id_exibicao_aula)`
+* `(id_exibicao_local, id_exibicao_aula, exibicao_dia)`
 
 ---
 
@@ -97,24 +120,24 @@
 
 ---
 
-## 🗂️ Tabela: `laboratorios`
+## 🗂️ Tabela: `locais`
 
 | Coluna | Tipo | Restrições | default |
 | --- | --- | --- | --- |
-| id_laboratorio | INTEGER | PK, AUTO_INCREMENT | NULL |
-| nome_laboratorio | VARCHAR(100) | NOT NULL | NULL |
+| id_local | INTEGER | PK, AUTO_INCREMENT | NULL |
+| nome_local | VARCHAR(100) | NOT NULL | NULL |
 | descrição | TEXT | NULL | NULL |
 | disponibilidade | ENUM | NOT NULL | 'DISPONIVEL' |
 | tipo | ENUM | NOT NULL | 'LABORATORIO' |
 
 **Primary Key**:
-* `(id_laboratorio)`
+* `(id_local)`
 
 **Unique Key**:
-* `(nome_laboratorio)`
+* `(nome_local)`
 
 **Indexes:**:
-* `(nome_laboratorio)`
+* `(nome_local)`
 
 ---
 
@@ -139,11 +162,45 @@
 | --- | --- | --- | --- |
 | id_pessoa | INTEGER | PK, AUTO_INCREMENT | NULL |
 | nome_pessoa | VARCHAR(100) | NOT NULL | NULL |
-| alias | VARCHAR(100) | NULL | NULL |
 | email_pessoa | VARCHAR(100) | NULL | NULL |
+| alias | VARCHAR(100) | NULL | NULL |
 
 **Primary Key**:
 * `(id_pessoa)`
+
+---
+
+## 🗂️ Tabela: `reservas_auditorios`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_reserva_auditorio | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_responsavel | INTEGER | NOT NULL | NULL |
+| id_reserva_local | INTEGER | NOT NULL | NULL |
+| id_reserva_aula | INTEGER | NOT NULL | NULL |
+| dia_reserva | DATE | NOT NULL | NULL |
+| status_reserva | ENUM | NOT NULL | 'AGUARDANDO' |
+| id_autorizador | INTEGER | NULL | NULL |
+| observação_responsavel | TEXT | NULL | NULL |
+| observação_autorizador | TEXT | NULL | NULL |
+
+**Primary Key**:
+* `(id_reserva_auditorio)`
+
+**Unique Key**:
+* `(id_responsavel, id_reserva_local, id_reserva_aula, dia_reserva)`
+
+**Foreign Key**:
+* `id_responsavel` → `pessoas.id_pessoa`
+* `id_reserva_local` → `locais.id_local`
+* `id_reserva_aula` → `aulas_ativas.id_aula_ativa`
+* `id_autorizador` → `pessoas.id_pessoa`
+
+**Indexes:**:
+* `(id_autorizador)`
+* `(id_reserva_aula)`
+* `(id_reserva_local)`
+* `(id_responsavel, id_reserva_local, id_reserva_aula, dia_reserva)`
 
 ---
 
@@ -152,13 +209,12 @@
 | Coluna | Tipo | Restrições | default |
 | --- | --- | --- | --- |
 | id_reserva_fixa | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_reserva_semestre | INTEGER | NOT NULL | NULL |
 | id_responsavel | INTEGER | NULL | NULL |
 | id_responsavel_especial | INTEGER | NULL | NULL |
-| tipo_responsavel | INTEGER | NOT NULL | NULL |
-| id_reserva_laboratorio | INTEGER | NOT NULL | NULL |
+| id_reserva_local | INTEGER | NOT NULL | NULL |
 | id_reserva_aula | INTEGER | NOT NULL | NULL |
-| id_reserva_semestre | INTEGER | NOT NULL | NULL |
-| tipo_reserva | ENUM | NOT NULL | 'GRADUACAO' |
+| finalidade_reserva | ENUM | NOT NULL | 'GRADUACAO' |
 | observacoes | TEXT | NULL | NULL |
 | descricao | VARCHAR(100) | NULL | NULL |
 
@@ -166,29 +222,21 @@
 * `(id_reserva_fixa)`
 
 **Unique Key**:
-* `(id_reserva_laboratorio, id_reserva_aula, id_reserva_semestre)`
+* `(id_reserva_local, id_reserva_aula, id_reserva_semestre)`
 
 **Foreign Key**:
+* `id_reserva_semestre` → `semestres.id_semestre`
 * `id_responsavel` → `pessoas.id_pessoa`
 * `id_responsavel_especial` → `usuarios_especiais.id_usuario_especial`
-* `id_reserva_laboratorio` → `laboratorios.id_laboratorio`
+* `id_reserva_local` → `locais.id_local`
 * `id_reserva_aula` → `aulas_ativas.id_aula_ativa`
-* `id_reserva_semestre` → `semestres.id_semestre`
 
 **Indexes:**:
 * `(id_reserva_aula)`
 * `(id_reserva_semestre)`
 * `(id_responsavel)`
 * `(id_responsavel_especial)`
-* `(id_reserva_laboratorio, id_reserva_aula, id_reserva_semestre)`
-
-**Check Constraint**:
-* `check_tipo_responsavel_fixa`:
-  * (`tipo_responsavel` = 0) and (`id_responsavel` is not null) and (`id_responsavel_especial` is null)
-  * (`tipo_responsavel` = 1) and (`id_responsavel` is null) and (`id_responsavel_especial` is not null)
-  * (`tipo_responsavel` = 2) and (`id_responsavel` is not null) and (`id_responsavel_especial` is not null)
-* `check_tipo_responsavel_value_fixa`:
-  * `tipo_responsavel` in (0,1,2)
+* `(id_reserva_local, id_reserva_aula, id_reserva_semestre)`
 
 ---
 
@@ -197,14 +245,13 @@
 | Coluna | Tipo | Restrições | default |
 | --- | --- | --- | --- |
 | id_reserva_temporaria | INTEGER | PK, AUTO_INCREMENT | NULL |
-| id_responsavel | INTEGER | NULL | NULL |
-| id_responsavel_especial | INTEGER | NULL | NULL |
-| tipo_responsavel | INTEGER | NOT NULL | NULL |
-| id_reserva_laboratorio | INTEGER | NOT NULL | NULL |
-| id_reserva_aula | INTEGER | NOT NULL | NULL |
 | inicio_reserva | DATE | NOT NULL | NULL |
 | fim_reserva | DATE | NOT NULL | NULL |
-| tipo_reserva | ENUM | NOT NULL | 'GRADUACAO' |
+| id_responsavel | INTEGER | NULL | NULL |
+| id_responsavel_especial | INTEGER | NULL | NULL |
+| id_reserva_local | INTEGER | NOT NULL | NULL |
+| id_reserva_aula | INTEGER | NOT NULL | NULL |
+| finalidade_reserva | ENUM | NOT NULL | 'GRADUACAO' |
 | observacoes | TEXT | NULL | NULL |
 | descricao | VARCHAR(100) | NULL | NULL |
 
@@ -214,22 +261,16 @@
 **Foreign Key**:
 * `id_responsavel` → `pessoas.id_pessoa`
 * `id_responsavel_especial` → `usuarios_especiais.id_usuario_especial`
-* `id_reserva_laboratorio` → `laboratorios.id_laboratorio`
+* `id_reserva_local` → `locais.id_local`
 * `id_reserva_aula` → `aulas_ativas.id_aula_ativa`
 
 **Indexes:**:
 * `(id_reserva_aula)`
-* `(id_reserva_laboratorio)`
+* `(id_reserva_local)`
 * `(id_responsavel)`
 * `(id_responsavel_especial)`
 
 **Check Constraint**:
-* `check_tipo_responsavel_temporaria`:
-  * (`tipo_responsavel` = 0) and (`id_responsavel` is not null) and (`id_responsavel_especial` is null)
-  * (`tipo_responsavel` = 1) and (`id_responsavel` is null) and (`id_responsavel_especial` is not null)
-  * (`tipo_responsavel` = 2) and (`id_responsavel` is not null) and (`id_responsavel_especial` is not null)
-* `check_tipo_responsavel_value_temporaria`:
-  * `tipo_responsavel` in (0,1,2)
 * `chk_reserva_inicio_menor_fim`:
   * `inicio_reserva` <= `fim_reserva`
 
@@ -267,24 +308,25 @@
 | Coluna | Tipo | Restrições | default |
 | --- | --- | --- | --- |
 | id_situacao | INTEGER | PK, AUTO_INCREMENT | NULL |
-| id_situacao_laboratorio | INTEGER | NOT NULL | NULL |
+| id_situacao_local | INTEGER | NOT NULL | NULL |
 | id_situacao_aula | INTEGER | NOT NULL | NULL |
 | situacao_dia | DATE | NOT NULL | NULL |
 | situacao_chave | ENUM | NOT NULL | 'NAO_PEGOU_A_CHAVE' |
+| tipo_reserva | ENUM | NOT NULL | 'FIXA' |
 
 **Primary Key**:
 * `(id_situacao)`
 
 **Unique Key**:
-* `(id_situacao_laboratorio, id_situacao_aula, situacao_dia)`
+* `(id_situacao_local, id_situacao_aula, situacao_dia, tipo_reserva)`
 
 **Foreign Key**:
-* `id_situacao_laboratorio` → `laboratorios.id_laboratorio`
+* `id_situacao_local` → `locais.id_local`
 * `id_situacao_aula` → `aulas_ativas.id_aula_ativa`
 
 **Indexes:**:
 * `(id_situacao_aula)`
-* `(id_situacao_laboratorio, id_situacao_aula, situacao_dia)`
+* `(id_situacao_local, id_situacao_aula, situacao_dia, tipo_reserva)`
 
 ---
 
@@ -293,7 +335,7 @@
 | Coluna | Tipo | Restrições | default |
 | --- | --- | --- | --- |
 | id_turno | INTEGER | PK, AUTO_INCREMENT | NULL |
-| nome_turno | VARCHAR(15) | NOT NULL | NULL |
+| nome_turno | VARCHAR(50) | NOT NULL | NULL |
 | horario_inicio | TIME | NOT NULL | NULL |
 | horario_fim | TIME | NOT NULL | NULL |
 
