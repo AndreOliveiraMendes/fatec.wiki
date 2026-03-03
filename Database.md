@@ -49,6 +49,25 @@
 
 ---
 
+## 🗂️ Tabela: `categorias_de_equipamentos`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_categoria | INTEGER | PK, AUTO_INCREMENT | NULL |
+| nome_categoria | VARCHAR(100) | NOT NULL | NULL |
+| descricao | TEXT | NULL | NULL |
+
+**Primary Key**:
+* `(id_categoria)`
+
+**Unique Key**:
+* `(nome_categoria)`
+
+**Indexes:**:
+* `(nome_categoria)`
+
+---
+
 ## 🗂️ Tabela: `dias_da_semana`
 
 | Coluna | Tipo | Restrições | default |
@@ -64,6 +83,53 @@
 
 **Indexes:**:
 * `(nome_semana)`
+
+---
+
+## 🗂️ Tabela: `equipamentos`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_equipamento | INTEGER | PK, AUTO_INCREMENT | NULL |
+| nome_equipamento | VARCHAR(120) | NOT NULL | NULL |
+| descricao | TEXT | NULL | NULL |
+| id_categoria | INTEGER | NOT NULL | NULL |
+
+**Primary Key**:
+* `(id_equipamento)`
+
+**Unique Key**:
+* `(nome_equipamento)`
+
+**Foreign Key**:
+* `id_categoria` → `categorias_de_equipamentos.id_categoria`
+
+**Indexes:**:
+* `(id_categoria)`
+* `(nome_equipamento)`
+
+---
+
+## 🗂️ Tabela: `equipamentos_disponibilidade`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_disponibilidade | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_equipamento | INTEGER | NOT NULL | NULL |
+| data | DATE | NOT NULL | NULL |
+| quantidade_disponivel | INTEGER | NOT NULL | NULL |
+| quantidade_reservada | INTEGER | NOT NULL | NULL |
+| gerado_em | DATETIME | NOT NULL | NULL |
+| atualizado_em | DATETIME | NOT NULL | NULL |
+
+**Primary Key**:
+* `(id_disponibilidade)`
+
+**Foreign Key**:
+* `id_equipamento` → `equipamentos.id_equipamento`
+
+**Indexes:**:
+* `(id_equipamento)`
 
 ---
 
@@ -141,6 +207,34 @@
 
 ---
 
+## 🗂️ Tabela: `movimentacoes_equipamento`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_movimentacao | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_equipamento | INTEGER | NOT NULL | NULL |
+| tipo | ENUM | NOT NULL | NULL |
+| quantidade | INTEGER | NOT NULL | NULL |
+| data_registro | DATETIME | NOT NULL | NULL |
+| id_funcionario | INTEGER | NOT NULL | NULL |
+| id_responsavel | INTEGER | NULL | NULL |
+| observacao | TEXT | NULL | NULL |
+
+**Primary Key**:
+* `(id_movimentacao)`
+
+**Foreign Key**:
+* `id_equipamento` → `equipamentos.id_equipamento`
+* `id_funcionario` → `pessoas.id_pessoa`
+* `id_responsavel` → `pessoas.id_pessoa`
+
+**Indexes:**:
+* `(id_equipamento)`
+* `(id_funcionario)`
+* `(id_responsavel)`
+
+---
+
 ## 🗂️ Tabela: `permissoes`
 
 | Coluna | Tipo | Restrições | default |
@@ -201,6 +295,54 @@
 * `(id_reserva_aula)`
 * `(id_reserva_local)`
 * `(id_responsavel, id_reserva_local, id_reserva_aula, dia_reserva)`
+
+---
+
+## 🗂️ Tabela: `reservas_equipamentos`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_reserva | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_reserva_aula | INTEGER | NOT NULL | NULL |
+| id_reserva_responsavel | INTEGER | NOT NULL | NULL |
+| data_reserva | DATE | NOT NULL | NULL |
+| criado_em | DATETIME | NOT NULL | NULL |
+
+**Primary Key**:
+* `(id_reserva)`
+
+**Foreign Key**:
+* `id_reserva_aula` → `aulas_ativas.id_aula_ativa`
+* `id_reserva_responsavel` → `pessoas.id_pessoa`
+
+**Indexes:**:
+* `(id_reserva_aula)`
+* `(id_reserva_responsavel)`
+
+---
+
+## 🗂️ Tabela: `reservas_equipamentos_items`
+
+| Coluna | Tipo | Restrições | default |
+| --- | --- | --- | --- |
+| id_item | INTEGER | PK, AUTO_INCREMENT | NULL |
+| id_reserva | INTEGER | NOT NULL | NULL |
+| id_equipamento | INTEGER | NOT NULL | NULL |
+| quantidade | INTEGER | NOT NULL | NULL |
+
+**Primary Key**:
+* `(id_item)`
+
+**Unique Key**:
+* `(id_reserva, id_equipamento)`
+
+**Foreign Key**:
+* `id_reserva` → `reservas_equipamentos.id_reserva`
+* `id_equipamento` → `equipamentos.id_equipamento`
+
+**Indexes:**:
+* `(id_equipamento)`
+* `(id_reserva, id_equipamento)`
 
 ---
 
@@ -393,3 +535,6 @@
 * ✅ Engine: InnoDB
 * ✅ Charset: utf8mb4
 * ✅ Collation: utf8mb4_0900_ai_ci (or utf8mb4_general_ci for mysql 5.7)
+
+
+    
